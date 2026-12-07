@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>El Autobús de las Sumas</title>
+    <meta name="description" content="Juego educativo infantil para practicar sumas hasta 20 recogiendo pasajeros en autobús por la ciudad.">
+    <meta property="og:title" content="El Autobús de las Sumas">
+    <meta property="og:description" content="Juego educativo infantil para practicar sumas hasta 20 recogiendo pasajeros en autobús por la ciudad.">
+    <meta name="theme-color" content="#38bdf8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bus Sumas">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+</head>
+<body>
+
+<div id="game-world">
+    <!-- Sol -->
+    <div class="sun"></div>
+
+    <!-- Nubes en movimiento -->
+    <div id="clouds-layer" class="parallax-layer"></div>
+
+    <!-- Colinas lejanas -->
+    <div id="hills-layer" class="parallax-layer"></div>
+
+    <!-- Edificios, árboles y farolas -->
+    <div id="city-layer" class="parallax-layer"></div>
+
+    <!-- Acera y césped -->
+    <div id="sidewalk"></div>
+
+    <!-- Carretera y líneas discontinuas -->
+    <div id="road">
+        <div id="road-markings"></div>
+    </div>
+
+    <!-- ==================== PARADA DE AUTOBÚS Y PASAJEROS ESPERANDO ==================== -->
+    <div id="bus-stop-group">
+        <div id="waiting-area"></div>
+    </div>
+
+    <!-- ==================== AUTOBÚS ESCOLAR / URBANO CON EL CONDUCTOR ==================== -->
+    <div id="bus-wrapper">
+        <div id="bus-body">
+            <div class="bumper bumper-rear"></div>
+            <div class="bumper bumper-front"></div>
+            <div id="headlight"></div>
+            <div id="bus-stripe"></div>
+
+            <div id="passenger-windows-zone"></div>
+
+            <div id="bus-door">
+                <div style="width:100%; height:58%; border:2px solid #334155; border-radius:6px; background:rgba(255,255,255,0.35);"></div>
+                <div style="width:100%; height:34%; border:2px solid #334155; border-radius:6px; background:rgba(255,255,255,0.2);"></div>
+            </div>
+
+            <div id="driver-cabin">
+                <div id="sigh-bubble">Pfff...</div>
+                <div id="driver-svg-container"></div>
+            </div>
+        </div>
+
+        <div class="bus-wheel wheel-rear" id="wheel-rear">
+            <div class="wheel-rim"></div>
+        </div>
+        <div class="bus-wheel wheel-front" id="wheel-front">
+            <div class="wheel-rim"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ESCENARIO DE FINALES CINEMATOGRÁFICOS ==================== -->
+    <div id="finale-stage">
+        <div id="finale-banner">¡ALERTA EN LA CIUDAD!</div>
+        <div id="finale-props"></div>
+        <div id="hero-fighter"></div>
+        <div id="enemies-container"></div>
+        <div id="fx-layer"></div>
+    </div>
+
+    <!-- ==================== INTERFAZ SUPERIOR (HUD) ==================== -->
+    <div id="top-hud">
+        <div id="passenger-counter-card">
+            <div class="counter-icon">🚌</div>
+            <div class="counter-text-group">
+                <div class="counter-label">En el autobús</div>
+                <div class="counter-value"><span id="hud-count">1</span> / 20</div>
+            </div>
+        </div>
+
+        <div id="center-board-container">
+            <div id="driving-status-pill">
+                <span>🎶</span>
+                <span id="driving-status-text">¡En marcha!</span>
+            </div>
+
+            <div id="math-problem-card">
+                <span class="math-num num-bus" id="op-a">1</span>
+                <span class="math-op">+</span>
+                <span class="math-num num-stop" id="op-b">3</span>
+                <span class="math-op">=</span>
+                <span class="math-num math-result" id="op-result">?</span>
+            </div>
+        </div>
+
+        <div id="utility-buttons">
+            <button class="util-btn" id="btn-install-app" title="Instalar aplicación" aria-label="Instalar aplicación">📲</button>
+            <button class="util-btn" id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+            <button class="util-btn" id="btn-repeat-voice" title="Escuchar otra vez" aria-label="Escuchar otra vez">🔊</button>
+            <button class="util-btn" id="btn-mute" title="Activar o silenciar sonido" aria-label="Silenciar">🎵</button>
+            <button class="util-btn" id="btn-restart" title="Volver a empezar" aria-label="Reiniciar">🔄</button>
+        </div>
+    </div>
+
+    <!-- ==================== BOTONES DE RESPUESTA INFERIORES ==================== -->
+    <div id="answers-bar">
+        <button class="answer-btn" data-index="0">2</button>
+        <button class="answer-btn" data-index="1">4</button>
+        <button class="answer-btn" data-index="2">5</button>
+    </div>
+
+    <!-- ==================== CAPA DE CONFETI ==================== -->
+    <div id="confetti-layer"></div>
+
+    <!-- ==================== PANTALLA DE INICIO ==================== -->
+    <div id="start-screen" class="overlay-screen">
+        <div class="modal-card">
+            <div id="start-driver-preview" class="modal-driver-preview"></div>
+            <h1 class="modal-title">El Autobús de las Sumas</h1>
+            <p class="modal-subtitle">
+                ¡Acompaña a nuestro conductor por la ciudad! Cuenta cuántos pasajeros van en el autobús y suma los que suben en cada parada.
+            </p>
+            <button id="btn-start-game" class="big-play-btn">¡A JUGAR! 🚌</button>
+            <button id="btn-install-start" class="install-app-btn" type="button">📲 Instalar en pantalla completa</button>
+        </div>
+    </div>
+
+    <!-- ==================== PANTALLA FINAL (META 20 PASAJEROS) ==================== -->
+    <div id="win-screen" class="overlay-screen" style="display: none;">
+        <div class="modal-card">
+            <div id="win-driver-preview" class="modal-driver-preview"></div>
+            <h1 class="modal-title" id="win-title">¡Autobús Completo! 🎉</h1>
+            <p class="modal-subtitle" id="win-subtitle">
+                ¡Fantástico! Has sumado genial y has llevado a los <strong>20 pasajeros</strong> hasta la Estación Final.
+            </p>
+            <button id="btn-play-again" class="big-play-btn">JUGAR OTRA VEZ 🔄</button>
+        </div>
+    </div>
+
+    <!-- ==================== GUÍA DE INSTALACIÓN COMO APP ==================== -->
+    <div id="install-guide-modal" class="overlay-screen install-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
+        <div class="modal-card install-guide-card">
+            <h2 class="modal-title install-guide-title" id="install-guide-title">Instalar en tablet Android</h2>
+            <ol class="install-guide-steps" id="install-guide-steps"></ol>
+            <button id="btn-close-install-guide" class="install-close-btn" type="button">Entendido</button>
+        </div>
+    </div>
+
+    <!-- ==================== INDICADOR SIN CONEXIÓN ==================== -->
+    <div id="offline-banner" class="offline-banner" style="display: none;" role="status" aria-live="polite">
+        <span class="offline-dot"></span>
+        <span>Sin conexión — Jugando sin internet</span>
+    </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

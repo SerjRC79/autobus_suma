@@ -1,0 +1,1117 @@
+/* ==================== RESET Y CONFIGURACIÓN PARA TABLET ANDROID ==================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Fredoka', 'Comic Sans MS', 'Chalkboard SE', 'Rounded Mplus 1c', system-ui, -apple-system, sans-serif;
+    background-color: #38bdf8;
+}
+
+/* ==================== ANIMACIONES DEL ESCENARIO Y PERSONAJES ==================== */
+@keyframes busBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes wheelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes celebrateJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-10px) scale(1.06); }
+    70% { transform: translateY(-3px) scale(1.02); }
+}
+
+@keyframes impatientTap {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(-2deg) translateY(2px); }
+    75% { transform: rotate(2deg) translateY(2px); }
+}
+
+@keyframes sighFloat {
+    0% { transform: scale(0.3) translate(0, 0); opacity: 0; }
+    40% { transform: scale(1) translate(-10px, -14px); opacity: 1; }
+    100% { transform: scale(1.15) translate(-22px, -32px); opacity: 0; }
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-14px) rotate(-3deg); }
+    40% { transform: translateX(14px) rotate(3deg); }
+    60% { transform: translateX(-9px) rotate(-2deg); }
+    80% { transform: translateX(9px) rotate(2deg); }
+}
+
+@keyframes popScale {
+    0% { transform: scale(0.5); opacity: 0; }
+    75% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes passengerWalkHop {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-22px) scale(1.08); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0.85; }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 0 #b45309, 0 16px 30px rgba(0,0,0,0.28); }
+    50% { transform: scale(1.04); box-shadow: 0 12px 0 #b45309, 0 20px 38px rgba(245,158,11,0.5); }
+}
+
+/* ==================== ANIMACIONES DE FINALES CINEMATOGRÁFICOS ==================== */
+@keyframes passengerWindowCheer {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-9px) scale(1.08); }
+}
+
+@keyframes ufoHover {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes zombieShamble {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-5px); }
+}
+
+@keyframes ninjaFlip {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-70px) rotate(360deg); }
+    100% { transform: translateY(0) rotate(720deg); }
+}
+
+@keyframes chainsawVibrate {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(2px, -2px) rotate(1.5deg); }
+    75% { transform: translate(-2px, 2px) rotate(-1.5deg); }
+}
+
+@keyframes comicImpactPop {
+    0% { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+    50% { transform: scale(1.25) rotate(8deg); opacity: 1; }
+    100% { transform: scale(0.9) rotate(0deg); opacity: 0; }
+}
+
+@keyframes hulkGrow {
+    0% { transform: scale(0.6); }
+    50% { transform: scale(1.25) rotate(-3deg); }
+    75% { transform: scale(1.1) rotate(3deg); }
+    100% { transform: scale(1.15) rotate(0deg); }
+}
+
+@keyframes hulkWalkAway {
+    0% { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+    50% { transform: scaleX(-1) translateY(-10px) rotate(3deg); }
+    100% { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+}
+
+@keyframes busSmashBreak {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-14deg) translate(-25px, -15px) scale(0.95); }
+    60% { transform: rotate(18deg) translate(35px, 45px) scale(0.85, 0.45); }
+    100% { transform: rotate(12deg) translate(20px, 65px) scale(0.9, 0.35); opacity: 0.65; }
+}
+
+/* ==================== CAPAS DEL FONDO ==================== */
+#game-world {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #e0f2fe 76%);
+    overflow: hidden;
+    transition: filter 1s ease;
+}
+
+#game-world.theme-alien {
+    background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 52%, #312e81 78%);
+}
+
+#game-world.theme-zombie {
+    background: linear-gradient(180deg, #1e293b 0%, #3f3cbb 35%, #4d7c0f 78%);
+}
+
+#game-world.theme-supernova {
+    background: linear-gradient(180deg, #450a0a 0%, #991b1b 45%, #ea580c 82%);
+}
+
+#game-world.screen-quake {
+    animation: screenQuake 0.42s ease-out;
+}
+
+@keyframes screenQuake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-10px, 8px) rotate(-0.6deg); }
+    30% { transform: translate(10px, -7px) rotate(0.6deg); }
+    45% { transform: translate(-8px, 6px) rotate(-0.4deg); }
+    65% { transform: translate(7px, -5px) rotate(0.4deg); }
+    85% { transform: translate(-4px, 3px); }
+}
+
+@keyframes supernovaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+@keyframes sunCriticalShake {
+    0%, 100% { transform: translate(0, 0) scale(1.25); }
+    25% { transform: translate(-8px, 6px) scale(1.32); }
+    50% { transform: translate(8px, -6px) scale(1.28); }
+    75% { transform: translate(-6px, -4px) scale(1.35); }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes dustDrift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.25; }
+    50% { opacity: 0.85; }
+    100% { transform: translate(45px, -30px) rotate(180deg); opacity: 0.25; }
+}
+
+@keyframes explosionRing {
+    0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    60% { transform: translate(-50%, -50%) scale(1.4); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+}
+
+@keyframes steamPuff {
+    0% { transform: scale(0.4) translateY(0); opacity: 0.95; }
+    100% { transform: scale(1.7) translateY(-45px); opacity: 0; }
+}
+
+.cosmos-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+    background: radial-gradient(ellipse at 30% 35%, #1e1b4b 0%, #090d1f 50%, #020617 100%);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cosmos-nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(28px);
+    opacity: 0.38;
+}
+
+.cosmos-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    animation: starTwinkle ease-in-out infinite;
+}
+
+.planet-dust {
+    position: absolute;
+    border-radius: 50%;
+    animation: dustDrift ease-in-out infinite alternate;
+}
+
+.white-flash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease-in-out;
+}
+
+/* Escenario de finales cinematográficos */
+#finale-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    display: none;
+    overflow: hidden;
+}
+
+#finale-stage.active {
+    display: block;
+}
+
+#finale-banner {
+    position: absolute;
+    top: max(12dvh, calc(env(safe-area-inset-top) + 74px));
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.88);
+    border: 4px solid #facc15;
+    color: #ffffff;
+    padding: clamp(8px, 1.2dvh, 14px) clamp(16px, 2.6vw, 34px);
+    border-radius: 32px;
+    font-size: clamp(1rem, min(3.4dvh, 2.4vw), 2.15rem);
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    z-index: 28;
+    max-width: min(90vw, 960px);
+    width: max-content;
+    white-space: normal;
+    animation: popScale 0.4s ease-out;
+}
+
+#hero-fighter {
+    position: absolute;
+    bottom: 14dvh;
+    left: 56vw;
+    width: 15vw;
+    max-width: 210px;
+    min-width: 115px;
+    height: 27dvh;
+    max-height: 245px;
+    z-index: 27;
+    transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+    transform-origin: bottom center;
+}
+
+.enemy-actor {
+    position: absolute;
+    bottom: 14dvh;
+    width: 12vw;
+    max-width: 165px;
+    min-width: 96px;
+    height: 23dvh;
+    max-height: 210px;
+    z-index: 26;
+    transition: left 0.45s ease-out, transform 0.45s ease-out, opacity 0.4s ease-out;
+    transform-origin: bottom center;
+}
+
+.passenger-window.cheering svg {
+    animation: passengerWindowCheer 0.38s infinite ease-in-out !important;
+}
+
+/* Sol */
+.sun {
+    position: absolute;
+    top: 3vh;
+    right: 4vw;
+    width: 11vh;
+    height: 11vh;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fef08a 30%, #facc15 70%, #eab308 100%);
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.85);
+    z-index: 1;
+}
+
+/* Capas parallax */
+.parallax-layer {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+#clouds-layer {
+    top: 4vh;
+    height: 16vh;
+    z-index: 2;
+}
+
+#hills-layer {
+    bottom: 27dvh;
+    height: 27dvh;
+    z-index: 3;
+}
+
+#city-layer {
+    bottom: 27dvh;
+    height: 29dvh;
+    z-index: 4;
+}
+
+/* Franja de hierba / acera */
+#sidewalk {
+    position: absolute;
+    bottom: 23dvh;
+    left: 0;
+    width: 100%;
+    height: 5dvh;
+    background: linear-gradient(180deg, #4ade80 0%, #22c55e 65%, #cbd5e1 66%, #94a3b8 100%);
+    border-top: 3px solid #16a34a;
+    z-index: 5;
+}
+
+/* Carretera */
+#road {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 23dvh;
+    background: linear-gradient(180deg, #475569 0%, #334155 100%);
+    border-top: 5px solid #64748b;
+    z-index: 6;
+    overflow: hidden;
+}
+
+#road-markings {
+    position: absolute;
+    top: 34%;
+    left: 0;
+    width: 200%;
+    height: 1.5dvh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    will-change: transform;
+}
+
+.road-dash {
+    width: 6vw;
+    height: 1.4dvh;
+    background-color: #f8fafc;
+    border-radius: 999px;
+    opacity: 0.9;
+}
+
+/* ==================== PARADA DE AUTOBÚS ==================== */
+#bus-stop-group {
+    position: absolute;
+    bottom: 26dvh;
+    left: 115vw;
+    width: 34vw;
+    height: 20dvh;
+    z-index: 8;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    pointer-events: none;
+    will-change: transform, left;
+}
+
+#waiting-area {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    gap: 0.35vw;
+    width: 100%;
+    height: 18dvh;
+    padding-bottom: 0.5dvh;
+}
+
+.waiting-person {
+    flex: 1 1 0;
+    max-width: 62px;
+    min-width: 22px;
+    height: 14dvh;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+    transform-origin: bottom center;
+}
+
+.waiting-person.boarding {
+    animation: passengerWalkHop 0.32s infinite ease-in-out;
+}
+
+/* ==================== AUTOBÚS Y CONDUCTOR ==================== */
+#bus-wrapper {
+    position: absolute;
+    bottom: 16.5dvh;
+    left: 3.5vw;
+    width: 58vw;
+    max-width: 800px;
+    height: 41dvh;
+    max-height: 365px;
+    z-index: 12;
+    transform-origin: bottom center;
+}
+
+#bus-wrapper.driving {
+    animation: busBounce 0.32s infinite ease-in-out;
+}
+
+#bus-body {
+    position: relative;
+    width: 100%;
+    height: 84%;
+    background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
+    border: 5px solid #1e293b;
+    border-radius: 36px 56px 22px 22px;
+    box-shadow: 0 14px 25px rgba(0,0,0,0.28), inset 0 6px 0 rgba(255,255,255,0.6);
+    display: flex;
+    flex-direction: row;
+    padding: 2.2% 2.5% 3% 2.5%;
+    gap: 1.8%;
+}
+
+/* Franja decorativa lateral del autobús */
+#bus-stripe {
+    position: absolute;
+    bottom: 14%;
+    left: 0;
+    width: 100%;
+    height: 11%;
+    background: linear-gradient(90deg, #ef4444 0%, #f97316 50%, #ef4444 100%);
+    border-top: 3px solid #1e293b;
+    border-bottom: 3px solid #1e293b;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Parachoques delantero y trasero */
+.bumper {
+    position: absolute;
+    bottom: 4%;
+    width: 4.5%;
+    height: 13%;
+    background: #334155;
+    border: 3px solid #0f172a;
+    border-radius: 10px;
+    z-index: 4;
+}
+.bumper-rear { left: -2.2%; }
+.bumper-front { right: -2.5%; }
+
+/* Faro delantero */
+#headlight {
+    position: absolute;
+    right: -1.8%;
+    bottom: 22%;
+    width: 2.6%;
+    height: 13%;
+    background: #fef9c3;
+    border: 3px solid #1e293b;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 12px 0 24px rgba(254, 240, 138, 0.9);
+    z-index: 4;
+}
+
+/* Zona de ventanillas de pasajeros (20 plazas: 2 filas de 10 o 5 ventanillas dobles) */
+#passenger-windows-zone {
+    position: relative;
+    z-index: 3;
+    width: 67%;
+    height: 74%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1.2%;
+    background: #ca8a04;
+    padding: 1.4%;
+    border-radius: 18px;
+    border: 3px solid #854d0e;
+}
+
+.passenger-window {
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 85%, #93c5fd 100%);
+    border: 3px solid #1e293b;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 4%;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.18);
+}
+
+/* Reflejo de cristal */
+.passenger-window::before {
+    content: '';
+    position: absolute;
+    top: -15%;
+    left: -15%;
+    width: 40%;
+    height: 140%;
+    background: rgba(255,255,255,0.45);
+    transform: rotate(22deg);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.seat-slot {
+    width: 46%;
+    height: 88%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 2;
+}
+
+.seat-slot svg {
+    width: 100%;
+    height: 100%;
+    animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Puerta plegable del autobús */
+#bus-door {
+    position: relative;
+    z-index: 3;
+    width: 9%;
+    height: 84%;
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 65%, #facc15 66%);
+    border: 3px solid #1e293b;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px;
+    transition: transform 0.35s ease;
+}
+
+#bus-door.open {
+    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+}
+
+/* Cabina delantera del conductor */
+#driver-cabin {
+    position: relative;
+    z-index: 3;
+    width: 22%;
+    height: 84%;
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 72%, #fde047 73%);
+    border: 4px solid #1e293b;
+    border-radius: 16px 42px 14px 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.15);
+}
+
+#driver-cabin::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 35%;
+    height: 130%;
+    background: rgba(255,255,255,0.4);
+    transform: rotate(18deg);
+    pointer-events: none;
+    z-index: 5;
+}
+
+#driver-svg-container {
+    width: 96%;
+    height: 94%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform-origin: bottom center;
+}
+
+#driver-svg-container.celebrating {
+    animation: celebrateJump 0.48s infinite ease-in-out;
+}
+
+#driver-svg-container.impatient {
+    animation: impatientTap 0.6s infinite ease-in-out;
+}
+
+/* Burbuja de suspiro cuando el conductor se impacienta */
+#sigh-bubble {
+    position: absolute;
+    top: 12%;
+    left: 8%;
+    background: #ffffff;
+    border: 2px solid #475569;
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #475569;
+    z-index: 6;
+    display: none;
+}
+
+#sigh-bubble.active {
+    display: block;
+    animation: sighFloat 1.6s infinite ease-out;
+}
+
+/* Ruedas del autobús */
+.bus-wheel {
+    position: absolute;
+    bottom: -4%;
+    width: 14.5%;
+    aspect-ratio: 1 / 1;
+    background: #1e293b;
+    border: 4px solid #0f172a;
+    border-radius: 50%;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.4);
+}
+
+.wheel-rear { left: 16%; }
+.wheel-front { right: 14%; }
+
+.wheel-rim {
+    width: 56%;
+    height: 56%;
+    background: #e2e8f0;
+    border: 3px solid #64748b;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel-rim::before, .wheel-rim::after {
+    content: '';
+    position: absolute;
+    background: #475569;
+    border-radius: 2px;
+}
+.wheel-rim::before { width: 80%; height: 18%; }
+.wheel-rim::after { width: 18%; height: 80%; }
+
+.bus-wheel.spinning .wheel-rim {
+    animation: wheelSpin 0.45s infinite linear;
+}
+
+/* ==================== INTERFAZ SUPERIOR (MARCADOR Y SUMA) ==================== */
+#top-hud {
+    position: absolute;
+    top: max(1.6dvh, env(safe-area-inset-top));
+    left: max(1.8vw, env(safe-area-inset-left));
+    right: max(1.8vw, env(safe-area-inset-right));
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(8px, 1.4vw, 24px);
+    pointer-events: none;
+}
+
+/* Contador de pasajeros */
+#passenger-counter-card {
+    pointer-events: auto;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: clamp(3px, 0.5vw, 5px) solid #f59e0b;
+    border-radius: clamp(16px, 2.2vw, 24px);
+    padding: clamp(6px, 1.1dvh, 13px) clamp(10px, 1.4vw, 20px);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.8vw, 12px);
+    box-shadow: 0 6px 0 #d97706, 0 10px 18px rgba(0,0,0,0.2);
+}
+
+.counter-icon {
+    font-size: clamp(1.4rem, min(3.8dvh, 2.8vw), 2.6rem);
+}
+
+.counter-text-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.counter-label {
+    font-size: clamp(0.62rem, min(1.6dvh, 1.15vw), 0.95rem);
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.counter-value {
+    font-size: clamp(1.2rem, min(3.5dvh, 2.4vw), 2.3rem);
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.counter-value span {
+    color: #ea580c;
+}
+
+/* Cartel central de estado / operación de suma */
+#center-board-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#driving-status-pill {
+    background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+    border: 4px solid #ffffff;
+    border-radius: 999px;
+    padding: clamp(8px, 1.2dvh, 15px) clamp(14px, 2.4vw, 34px);
+    box-shadow: 0 7px 0 #ca8a04, 0 12px 22px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 14px);
+    max-width: 100%;
+    font-size: clamp(1rem, min(3.2dvh, 2.2vw), 2.1rem);
+    font-weight: 900;
+    color: #1e293b;
+    text-align: center;
+    animation: popScale 0.35s ease-out;
+}
+
+#math-problem-card {
+    display: none;
+    background: #ffffff;
+    border: clamp(4px, 0.55vw, 6px) solid #3b82f6;
+    border-radius: clamp(20px, 2.6vw, 32px);
+    padding: clamp(6px, 1.1dvh, 14px) clamp(14px, 2.6vw, 40px);
+    box-shadow: 0 8px 0 #1d4ed8, 0 16px 26px rgba(0,0,0,0.28);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.2vw, 18px);
+    max-width: 100%;
+    animation: popScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#math-problem-card.visible {
+    display: flex;
+}
+
+#math-problem-card.solved {
+    border-color: #22c55e;
+    box-shadow: 0 8px 0 #15803d, 0 16px 26px rgba(34, 197, 94, 0.4);
+    background: #f0fdf4;
+}
+
+.math-num {
+    font-size: clamp(1.85rem, min(6.2dvh, 4.4vw), 4.2rem);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.num-bus { color: #ea580c; }
+.num-stop { color: #2563eb; }
+.math-op {
+    font-size: clamp(1.65rem, min(5.4dvh, 3.8vw), 3.6rem);
+    font-weight: 900;
+    color: #64748b;
+}
+
+.math-result {
+    min-width: 1.4em;
+    text-align: center;
+    padding: 0.15dvh 0.8vw;
+    border-radius: clamp(12px, 1.6vw, 18px);
+    background: #eff6ff;
+    border: 4px dashed #3b82f6;
+    color: #1d4ed8;
+}
+
+#math-problem-card.solved .math-result {
+    background: #dcfce7;
+    border: 4px solid #22c55e;
+    color: #15803d;
+}
+
+/* Controles de audio y reinicio arriba a la derecha */
+#utility-buttons {
+    pointer-events: auto;
+    flex-shrink: 0;
+    display: flex;
+    gap: clamp(5px, 0.7vw, 12px);
+}
+
+.util-btn {
+    width: clamp(40px, min(7dvh, 4.8vw), 62px);
+    height: clamp(40px, min(7dvh, 4.8vw), 62px);
+    border-radius: clamp(13px, 1.8dvh, 20px);
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 5px 0 #94a3b8, 0 8px 14px rgba(0,0,0,0.18);
+    font-size: clamp(1.15rem, min(3dvh, 2.2vw), 1.9rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.util-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #94a3b8;
+}
+
+/* ==================== BOTONES DE RESPUESTA INFERIORES ==================== */
+#answers-bar {
+    position: absolute;
+    bottom: max(1.6dvh, env(safe-area-inset-bottom));
+    left: 0;
+    width: 100%;
+    z-index: 35;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 3.6vw, 48px);
+    padding: 0 max(3vw, env(safe-area-inset-left)) 0 max(3vw, env(safe-area-inset-right));
+}
+
+#answers-bar.visible {
+    display: flex;
+}
+
+.answer-btn {
+    width: clamp(104px, 17vw, 200px);
+    height: clamp(66px, 12.8dvh, 114px);
+    border-radius: clamp(20px, 2.6vw, 30px);
+    border: 5px solid #ffffff;
+    font-family: inherit;
+    font-size: clamp(2.1rem, min(6.2dvh, 4.8vw), 4rem);
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, filter 0.2s ease, opacity 0.2s ease;
+    animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+
+.answer-btn:nth-child(1) {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    box-shadow: 0 10px 0 #0369a1, 0 16px 26px rgba(0,0,0,0.32);
+    animation-delay: 0.05s;
+}
+
+.answer-btn:nth-child(2) {
+    background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+    box-shadow: 0 10px 0 #581c87, 0 16px 26px rgba(0,0,0,0.32);
+    animation-delay: 0.12s;
+}
+
+.answer-btn:nth-child(3) {
+    background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+    box-shadow: 0 10px 0 #9a3412, 0 16px 26px rgba(0,0,0,0.32);
+    animation-delay: 0.19s;
+}
+
+.answer-btn:active:not(:disabled) {
+    transform: translateY(7px);
+}
+
+.answer-btn.wrong {
+    background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
+    box-shadow: 0 6px 0 #991b1b !important;
+    opacity: 0.55;
+    animation: shakeError 0.45s ease-in-out;
+    cursor: not-allowed;
+}
+
+.answer-btn.correct {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+    box-shadow: 0 10px 0 #15803d, 0 0 30px rgba(74, 222, 128, 0.9) !important;
+    transform: scale(1.1);
+}
+
+/* ==================== PANTALLAS SUPERPUESTAS (INICIO Y VICTORIA) ==================== */
+.overlay-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(2dvh, env(safe-area-inset-top)) max(2.5vw, env(safe-area-inset-right)) max(2dvh, env(safe-area-inset-bottom)) max(2.5vw, env(safe-area-inset-left));
+}
+
+.modal-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: clamp(5px, 0.7vw, 8px) solid #facc15;
+    border-radius: clamp(24px, 3.2vw, 40px);
+    padding: clamp(14px, 2.8dvh, 36px) clamp(18px, 4vw, 48px);
+    max-width: min(740px, 92vw);
+    max-height: calc(100dvh - 4dvh);
+    width: 92%;
+    text-align: center;
+    box-shadow: 0 12px 0 #ca8a04, 0 24px 44px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.9dvh, 22px);
+    overflow-y: auto;
+    animation: popScale 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-driver-preview {
+    width: clamp(84px, 20dvh, 150px);
+    height: clamp(84px, 20dvh, 150px);
+    flex-shrink: 0;
+}
+
+.modal-title {
+    font-size: clamp(1.7rem, min(5.4dvh, 4.2vw), 3.6rem);
+    font-weight: 900;
+    color: #1e293b;
+    line-height: 1.08;
+    text-shadow: 2px 3px 0 #fef08a;
+}
+
+.modal-subtitle {
+    font-size: clamp(0.95rem, min(2.5dvh, 1.9vw), 1.5rem);
+    font-weight: 700;
+    color: #475569;
+    max-width: 560px;
+    line-height: 1.35;
+}
+
+.big-play-btn {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    border: 5px solid #ffffff;
+    border-radius: 999px;
+    padding: clamp(10px, 1.8dvh, 22px) clamp(26px, 4.8vw, 56px);
+    font-family: inherit;
+    font-size: clamp(1.35rem, min(4.2dvh, 3.2vw), 2.8rem);
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #15803d, 0 14px 26px rgba(0,0,0,0.3);
+    transition: transform 0.12s ease;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.big-play-btn:active {
+    transform: translateY(7px);
+    box-shadow: 0 3px 0 #15803d;
+}
+
+/* Contenedor de Confeti */
+#confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    animation: confettiFall linear forwards;
+}
+
+/* ==================== INSTALACIÓN PWA Y MODO SIN CONEXIÓN ==================== */
+.install-app-btn {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border: 4px solid #ffffff;
+    border-radius: 999px;
+    padding: clamp(7px, 1.1dvh, 13px) clamp(16px, 2.8vw, 34px);
+    font-family: inherit;
+    font-size: clamp(0.9rem, min(2.2dvh, 1.6vw), 1.3rem);
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #0369a1, 0 8px 16px rgba(0, 0, 0, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.12s ease;
+}
+
+.install-app-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #0369a1;
+}
+
+.install-overlay {
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: none;
+}
+
+.install-guide-card {
+    max-width: 580px;
+    gap: 2vh;
+}
+
+.install-guide-title {
+    font-size: clamp(1.6rem, 4.2vh, 2.4rem);
+}
+
+.install-guide-steps {
+    text-align: left;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1vh;
+    font-size: clamp(1rem, 2.4vh, 1.3rem);
+    font-weight: 700;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.install-close-btn {
+    background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+    border: 4px solid #ffffff;
+    border-radius: 999px;
+    padding: 1.2vh 3.5vw;
+    font-family: inherit;
+    font-size: clamp(1.1rem, 2.6vh, 1.5rem);
+    font-weight: 900;
+    color: #1e293b;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #ca8a04, 0 10px 18px rgba(0, 0, 0, 0.2);
+}
+
+.install-close-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #ca8a04;
+}
+
+.offline-banner {
+    position: fixed;
+    bottom: 1.5vh;
+    left: 2vw;
+    z-index: 55;
+    background: rgba(217, 119, 6, 0.95);
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    padding: 0.7vh 1.4vw;
+    color: #ffffff;
+    font-size: clamp(0.85rem, 1.9vh, 1rem);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.offline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fef08a;
+}
